@@ -15,6 +15,15 @@ var test = function (input, output, opts, done) {
 
 describe('postcss-math', function () {
 
+    it('resolves wrapped expressions', function (done) {
+        test(
+            'p{ padding: resolve(\n  1 + 3)px resolve(1\r\n  + 3)px; }',
+            'p{ padding: 4px 4px; }',
+            {},
+            done
+        );
+    });
+
     it('basic resolve', function (done) {
         test(
             'p{ foo: resolve(2 * (3 + 5))px; }',
