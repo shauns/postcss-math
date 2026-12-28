@@ -51,6 +51,8 @@ maths.import({
 function transformResolve(value, functionName) {
     return reduceFunctionCall(value, functionName, function(argString) {
 
+        // A newline separates expressions in math.js, but is whitespace in CSS.
+        argString = argString.replace(/[\r\n\f]+/g, ' ');
         var unit = '';
         if (argString.indexOf('floor(') >= 0
                 || argString.indexOf('ceil(') >= 0) {
